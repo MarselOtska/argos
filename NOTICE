@@ -1,0 +1,34 @@
+Argos
+Copyright (c) 2026 MarselOtska
+
+Argos is a fork of sleepytoken, an MIT-licensed Rust project. Its code is
+ported into this repository and the original copyright line is kept in
+LICENSE. This file says where it came from.
+
+sleepytoken
+  Author:     Erkam Yaman (https://github.com/erkamyaman)
+  Repository: https://github.com/erkamyaman/sleepytoken
+  Commit:     67a99027085e20393ef61271303c8ab2ee8b35ea
+  License:    MIT, Copyright (c) 2026 Erkam Yaman (erkamyaman)
+  Lives on as: crates/argosctl-core (library) and crates/argosctl (binary)
+  What it is: mines notes, TODO comments and agent sessions for unfinished
+              ideas, then runs coding agents overnight on quota that would
+              otherwise reset unused, with handoff between agents when one
+              hits its limit, and a morning report.
+
+sleepytoken's grilling step follows Matt Pocock's grill-me method
+(https://github.com/mattpocock/skills, MIT), as its own README says.
+
+What Argos adds
+- A Cargo workspace that splits the library from the thin binary.
+- One command-line name, `argosctl`, with the same subcommands as upstream
+  (`sleepytoken X` becomes `argosctl X`) and the ARGOS_ environment prefix.
+- The brand assets in brand/ and the landing site in site/.
+- The documentation, CI and repository configuration around them.
+
+The commit above is the upstream state the fork started from. Later upstream
+fixes can be cherry-picked, because the original module boundaries are kept at
+first (see docs/ARCHITECTURE.md).
+
+The name, logo and marks of sleepytoken belong to its author and are not part
+of the Argos brand.

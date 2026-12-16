@@ -1,0 +1,20 @@
+{
+  "name": "argosctl",
+  "version": "0.0.0",
+  "description": "Spend the tokens you would waste. While you sleep, every coding agent you have works through the ideas in your own notes and sessions, until each usage limit runs out.",
+  "keywords": ["claude-code", "codex", "gemini", "grok", "cursor", "agents", "tokens", "autonomous", "usage-limits"],
+  "author": "Argos contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MarselOtska/argos.git"
+  },
+  "homepage": "https://github.com/MarselOtska/argos",
+  "bin": {
+    "argosctl": "bin/argosctl.js"
+  },
+  "files": ["bin", "binaries"],
+  "engines": {
+    "node": ">=18"
+  }
+}

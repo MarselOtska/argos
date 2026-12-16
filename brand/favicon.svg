@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-labelledby="t">
+  <title id="t">Argos</title>
+  <style>
+    .lid { stroke: #1B1B4A; }
+    .iris { fill: #5B5BF0; }
+    @media (prefers-color-scheme: dark) {
+      .lid { stroke: #9DB8FF; }
+      .iris { fill: #9DB8FF; }
+    }
+  </style>
+  <!-- simplified for 16px: heavier lid, bigger iris, no stars -->
+  <path class="lid" d="M10 64 C 34 28, 94 28, 118 64 C 94 100, 34 100, 10 64 Z" transform="scale(0.25)" fill="none" stroke-width="11" stroke-linejoin="round"/>
+  <path class="iris" fill-rule="evenodd" transform="translate(16 16) scale(0.34) translate(-64 -64)" d="M42 64 a22 22 0 1 0 44 0 a22 22 0 1 0 -44 0 Z M70 52 A 13 13 0 1 0 70 76 A 10 10 0 1 1 70 52 Z"/>
+</svg>

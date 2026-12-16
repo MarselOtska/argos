@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import NightShift from '../components/NightShift.astro';
+import MorningReport from '../components/MorningReport.astro';
+import Safety from '../components/Safety.astro';
+import Install from '../components/Install.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base
+  title="Argos: you sleep, Argos watches"
+  description="Argos spends the AI subscription usage you would lose overnight. It reads your notes and agent sessions, picks the ideas you never got to, and your coding agents build them while you sleep."
+>
+  <Nav />
+  <main id="main">
+    <Hero />
+    <NightShift />
+    <MorningReport />
+    <Safety />
+    <Install />
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  import { startMotion } from '../scripts/motion';
+  startMotion();
+</script>

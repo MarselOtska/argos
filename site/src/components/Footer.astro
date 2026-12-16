@@ -1,0 +1,42 @@
+---
+---
+<section class="credits" aria-labelledby="credits-title">
+  <div class="wrap credits-inner">
+    <h2 id="credits-title" class="credits-title">Built on sleepytoken</h2>
+    <p>
+      Argos is built on <a href="https://github.com/erkamyaman/sleepytoken">sleepytoken</a> by
+      <a href="https://github.com/erkamyaman">Erkam Yaman</a>, released under the MIT license.
+      The mining, picking, grilling, handoffs and the morning report are his work. Thank you.
+    </p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p class="myth">
+      Argos Panoptes had a hundred eyes and never closed all of them at once. This one watches your agents so you can close yours.
+    </p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="https://github.com/MarselOtska/argos">Source on GitHub</a></li>
+        <li><a href="https://github.com/MarselOtska/argos/blob/main/LICENSE">MIT license</a></li>
+        <li><a href="https://github.com/erkamyaman/sleepytoken">sleepytoken</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .credits { padding-block: clamp(72px, 10vw, 128px); background: var(--bg-deep); border-top: 1px solid var(--line); }
+  .credits-inner { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 80px); align-items: baseline; }
+  .credits-title { font-size: var(--step-3); }
+  .credits p { color: var(--fg-muted); font-size: var(--step-1); line-height: 1.5; max-width: 52ch; }
+  .credits a { color: var(--fg); }
+  .footer { padding-block: 40px 56px; background: var(--bg-deep); border-top: 1px solid var(--line); }
+  .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: start; }
+  .myth { font-family: var(--font-display); font-style: italic; font-size: var(--step-1); max-width: 44ch; color: var(--fg-muted); line-height: 1.4; }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: var(--step--1); }
+  .footer a { color: var(--fg-muted); }
+  .footer a:hover { color: var(--fg); }
+  @media (max-width: 899px) { .credits-inner { grid-template-columns: 1fr; } }
+</style>

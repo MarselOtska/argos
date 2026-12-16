@@ -1,0 +1,23 @@
+# Rust
+/target
+**/*.rs.bk
+
+# Node
+node_modules/
+.astro/
+site/dist/
+npm-debug.log*
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local config and secrets
+.env
+.env.*
+!.env.example
+
+# Argos night output, if run inside the repo
+/nights/

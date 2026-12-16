@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+  <title id="t">Argos app icon</title>
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B0B1A"/>
+      <stop offset="1" stop-color="#1B1B4A"/>
+    </linearGradient>
+    <linearGradient id="iris" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9DB8FF"/>
+      <stop offset="1" stop-color="#5B5BF0"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#9DB8FF" stop-opacity="0.18"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5B5BF0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#5B5BF0" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="tile">
+      <path id="squircle" d="M160 0 H352 C452 0 512 60 512 160 V352 C512 452 452 512 352 512 H160 C60 512 0 452 0 352 V160 C0 60 60 0 160 0 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="512" height="512" fill="url(#night)"/>
+    <!-- soft indigo bloom behind the iris -->
+    <circle cx="256" cy="262" r="190" fill="url(#glow)"/>
+    <!-- glassy specular highlight on the upper part of the tile -->
+    <ellipse cx="256" cy="-40" rx="330" ry="270" fill="url(#gloss)"/>
+  </g>
+  <!-- hairline rim light (stroke is centred on the edge, the clip keeps the inner half) -->
+  <path d="M160 0 H352 C452 0 512 60 512 160 V352 C512 452 452 512 352 512 H160 C60 512 0 452 0 352 V160 C0 60 60 0 160 0 Z" fill="none" stroke="url(#rim)" stroke-width="3" clip-path="url(#tile)"/>
+  <!-- the mark, centred optically: 128 box scaled 2.4, shifted down to balance the stars -->
+  <g transform="translate(102.400 133) scale(2.400)">
+    <path d="M10 64 C 34 28, 94 28, 118 64 C 94 100, 34 100, 10 64 Z" fill="none" stroke="#9DB8FF" stroke-width="7" stroke-linejoin="round"/>
+    <circle cx="64" cy="64" r="22" fill="url(#iris)"/>
+    <path d="M70 52 A 13 13 0 1 0 70 76 A 10 10 0 1 1 70 52 Z" fill="#0B0B1A"/>
+    <circle cx="40" cy="22" r="3.500" fill="#9DB8FF"/>
+    <circle cx="64" cy="14" r="4.500" fill="#9DB8FF"/>
+    <circle cx="88" cy="22" r="3.500" fill="#9DB8FF"/>
+  </g>
+</svg>

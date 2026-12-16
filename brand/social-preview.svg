@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="t">
+  <title id="t">Argos: You sleep. Argos watches.</title>
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B0B1A"/>
+      <stop offset="1" stop-color="#1B1B4A"/>
+    </linearGradient>
+    <linearGradient id="iris" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9DB8FF"/>
+      <stop offset="1" stop-color="#5B5BF0"/>
+    </linearGradient>
+    <radialGradient id="bloom" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5B5BF0" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#5B5BF0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#night)"/>
+  <ellipse cx="640" cy="300" rx="560" ry="260" fill="url(#bloom)"/>
+  <!-- star field -->
+  <circle cx="422" cy="108" r="1" fill="#C9D6FF" opacity="0.35"/><circle cx="1038" cy="73" r="2.4" fill="#C9D6FF" opacity="0.35"/><circle cx="1148" cy="147" r="1" fill="#C9D6FF" opacity="0.9"/><circle cx="93" cy="360" r="1" fill="#C9D6FF" opacity="0.35"/><circle cx="736" cy="257" r="1" fill="#C9D6FF" opacity="0.5"/><circle cx="379" cy="104" r="1" fill="#C9D6FF" opacity="0.7"/><circle cx="728" cy="130" r="1" fill="#C9D6FF" opacity="0.35"/><circle cx="679" cy="489" r="1.8" fill="#C9D6FF" opacity="0.9"/><circle cx="987" cy="66" r="1.4" fill="#C9D6FF" opacity="0.9"/><circle cx="1235" cy="88" r="1.8" fill="#C9D6FF" opacity="0.5"/><circle cx="959" cy="108" r="1.8" fill="#C9D6FF" opacity="0.9"/><circle cx="69" cy="422" r="2.4" fill="#C9D6FF" opacity="0.7"/><circle cx="1008" cy="58" r="1" fill="#C9D6FF" opacity="0.7"/><circle cx="890" cy="409" r="1.8" fill="#C9D6FF" opacity="0.7"/><circle cx="909" cy="555" r="1.4" fill="#C9D6FF" opacity="0.35"/><circle cx="1186" cy="232" r="2.4" fill="#C9D6FF" opacity="0.35"/><circle cx="632" cy="149" r="1.4" fill="#C9D6FF" opacity="0.5"/><circle cx="936" cy="258" r="1.8" fill="#C9D6FF" opacity="0.35"/><circle cx="896" cy="616" r="1.8" fill="#C9D6FF" opacity="0.5"/><circle cx="207" cy="123" r="1" fill="#C9D6FF" opacity="0.5"/><circle cx="35" cy="521" r="1" fill="#C9D6FF" opacity="0.7"/><circle cx="370" cy="105" r="2.4" fill="#C9D6FF" opacity="0.7"/><circle cx="1085" cy="594" r="1" fill="#C9D6FF" opacity="0.9"/><circle cx="1135" cy="490" r="2.4" fill="#C9D6FF" opacity="0.9"/><circle cx="517" cy="132" r="1" fill="#C9D6FF" opacity="0.9"/><circle cx="20" cy="108" r="1" fill="#C9D6FF" opacity="0.7"/><circle cx="781" cy="59" r="1" fill="#C9D6FF" opacity="0.9"/><circle cx="472" cy="91" r="1.8" fill="#C9D6FF" opacity="0.9"/><circle cx="1201" cy="236" r="2.4" fill="#C9D6FF" opacity="0.35"/><circle cx="133" cy="530" r="2.4" fill="#C9D6FF" opacity="0.7"/><circle cx="1146" cy="232" r="1" fill="#C9D6FF" opacity="0.7"/><circle cx="960" cy="135" r="1" fill="#C9D6FF" opacity="0.9"/><circle cx="461" cy="34" r="1" fill="#C9D6FF" opacity="0.7"/><circle cx="606" cy="134" r="2.4" fill="#C9D6FF" opacity="0.7"/><circle cx="575" cy="586" r="1.4" fill="#C9D6FF" opacity="0.7"/><circle cx="120" cy="78" r="1.8" fill="#C9D6FF" opacity="0.5"/><circle cx="439" cy="309" r="2.4" fill="#C9D6FF" opacity="0.35"/><circle cx="125" cy="418" r="1.8" fill="#C9D6FF" opacity="0.5"/><circle cx="613" cy="125" r="1.4" fill="#C9D6FF" opacity="0.35"/><circle cx="1013" cy="607" r="1.8" fill="#C9D6FF" opacity="0.9"/><circle cx="518" cy="592" r="1" fill="#C9D6FF" opacity="0.5"/><circle cx="1251" cy="33" r="2.4" fill="#C9D6FF" opacity="0.9"/><circle cx="1020" cy="105" r="2.4" fill="#C9D6FF" opacity="0.9"/><circle cx="182" cy="25" r="1" fill="#C9D6FF" opacity="0.5"/><circle cx="558" cy="546" r="1" fill="#C9D6FF" opacity="0.35"/><circle cx="183" cy="569" r="1.4" fill="#C9D6FF" opacity="0.9"/><circle cx="841" cy="512" r="2.4" fill="#C9D6FF" opacity="0.9"/>
+  <path d="M120 80 Q120 96 136 96 Q120 96 120 112 Q120 96 104 96 Q120 96 120 80 Z" fill="#E8ECFF" opacity="0.9"/><path d="M1180 526 Q1180 540 1194 540 Q1180 540 1180 554 Q1180 540 1166 540 Q1180 540 1180 526 Z" fill="#E8ECFF" opacity="0.8"/><path d="M1090 76 Q1090 86 1100 86 Q1090 86 1090 96 Q1090 86 1080 86 Q1090 86 1090 76 Z" fill="#E8ECFF" opacity="0.7"/><path d="M190 550 Q190 560 200 560 Q190 560 190 570 Q190 560 180 560 Q190 560 190 550 Z" fill="#E8ECFF" opacity="0.7"/><path d="M640 52 Q640 60 648 60 Q640 60 640 68 Q640 60 632 60 Q640 60 640 52 Z" fill="#E8ECFF" opacity="0.6"/>
+  <!-- constellation of star-eyes -->
+  <polyline points="300,92 470,60 660,104 860,64 1000,120" fill="none" stroke="#9DB8FF" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="3 6"/>
+  <g opacity="0.95"><path d="M284.6 92 C292.3 79.67999999999999 307.7 79.67999999999999 315.4 92 C307.7 104.32000000000001 292.3 104.32000000000001 284.6 92 Z" fill="none" stroke="#9DB8FF" stroke-width="1.8" stroke-linejoin="round"/><circle cx="300" cy="92" r="4.6" fill="#9DB8FF"/></g><g opacity="0.95"><path d="M449.0 60 C459.5 43.2 480.5 43.2 491.0 60 C480.5 76.8 459.5 76.8 449.0 60 Z" fill="none" stroke="#9DB8FF" stroke-width="2.4" stroke-linejoin="round"/><circle cx="470" cy="60" r="6.3" fill="#9DB8FF"/></g><g opacity="0.95"><path d="M643.2 104 C651.6 90.56 668.4 90.56 676.8 104 C668.4 117.44 651.6 117.44 643.2 104 Z" fill="none" stroke="#9DB8FF" stroke-width="1.9" stroke-linejoin="round"/><circle cx="660" cy="104" r="5.0" fill="#9DB8FF"/></g><g opacity="0.95"><path d="M837.6 64 C848.8 46.08 871.2 46.08 882.4 64 C871.2 81.92 848.8 81.92 837.6 64 Z" fill="none" stroke="#9DB8FF" stroke-width="2.6" stroke-linejoin="round"/><circle cx="860" cy="64" r="6.7" fill="#9DB8FF"/></g><g opacity="0.95"><path d="M986.0 120 C993.0 108.8 1007.0 108.8 1014.0 120 C1007.0 131.2 993.0 131.2 986.0 120 Z" fill="none" stroke="#9DB8FF" stroke-width="1.6" stroke-linejoin="round"/><circle cx="1000" cy="120" r="4.2" fill="#9DB8FF"/></g>
+  <g transform="translate(189 150) scale(2.300)" color="#E8ECFF">
+    <path d="M10 64 C 34 28, 94 28, 118 64 C 94 100, 34 100, 10 64 Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/>
+    <path fill="url(#iris)" fill-rule="evenodd" d="M42 64 a22 22 0 1 0 44 0 a22 22 0 1 0 -44 0 Z M70 52 A 13 13 0 1 0 70 76 A 10 10 0 1 1 70 52 Z"/>
+    <circle cx="40" cy="22" r="3.500" fill="currentColor"/><circle cx="64" cy="14" r="4.500" fill="currentColor"/><circle cx="88" cy="22" r="3.500" fill="currentColor"/>
+    <g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M156.500 64 a15.500 15.500 0 1 0 31 0 a15.500 15.500 0 1 0 -31 0 Z M187.500 48.500 V79.500"/>
+      <path d="M208.500 48.500 V79.500 M208.500 65.500 A17 17 0 0 1 225.500 48.500"/>
+      <path d="M246.500 64 a15.500 15.500 0 1 0 31 0 a15.500 15.500 0 1 0 -31 0 Z M277.500 48.500 V88 C277.500 98 270 104 260 104 C255 104 251 103 247.500 100.500"/>
+      <path d="M298.500 64 a15.500 15.500 0 1 0 31 0 a15.500 15.500 0 1 0 -31 0 Z"/>
+      <path transform="translate(4 0)" d="M371 54 C 368 49.500 363 48.500 358.500 48.500 C 352 48.500 349 52 349 56 C 349 61 353 62.500 360 64 C 368 65.500 372 68 372 73 C 372 77.500 368 79.500 360.500 79.500 C 355 79.500 350.500 78 347.500 74"/>
+    </g>
+  </g>
+  <text x="640" y="548" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="40" font-weight="500" letter-spacing="1.500" fill="#9DB8FF">You sleep. Argos watches.</text>
+</svg>
