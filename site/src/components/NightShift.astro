@@ -1,0 +1,191 @@
+---
+import { NIGHT_SPAN, toPct } from '../scripts/night';
+
+const ticks = Array.from({ length: 60 }, (_, i) => i);
+const R = 84;
+const C = 2 * Math.PI * R;
+// The arc covers 23:00 to 07:30: 8.5 of 12 hours on the dial.
+const arcLen = C * (NIGHT_SPAN / 720);
+
+type Seg = { from: number; to: number; limit?: boolean };
+const lanes: { name: string; color: string; segs: Seg[] }[] = [
+  { name: 'Claude Code', color: 'var(--claude)', segs: [{ from: 42, to: 194, limit: true }, { from: 406, to: 510 }] },
+  { name: 'Codex', color: 'var(--codex)', segs: [{ from: 42, to: 158, limit: true }, { from: 194, to: 331 }] },
+  { name: 'Gemini', color: 'var(--gemini)', segs: [{ from: 42, to: 132 }, { from: 158, to: 242 }, { from: 244, to: 406, limit: true }] },
+];
+---
+<section class="night section" id="night" aria-labelledby="night-title">
+  <div class="wrap section-head">
+    <h2 id="night-title">The night shift</h2>
+    <p>
+      You close the laptop. Whatever is left of your usage window would reset unused overnight. Argos puts it to work and stops at your wake time.
+    </p>
+  </div>
+
+  <div class="night-pin" data-night-pin>
+    <div class="wrap night-grid">
+      <div class="clock-col">
+        <div class="clock glass">
+          <svg viewBox="0 0 200 200" class="dial" role="img" aria-label="Clock running from 11pm to 7:30am, with the 3am mark highlighted.">
+            <circle cx="100" cy="100" r="96" class="dial-face" />
+            {ticks.map((i) => (
+              <line
+                x1="100" y1={i % 5 === 0 ? 10 : 13} x2="100" y2="18"
+                class={i % 5 === 0 ? 'tick tick--hour' : 'tick'}
+                transform={`rotate(${i * 6} 100 100)`}
+              />
+            ))}
+            <circle
+              cx="100" cy="100" r={R}
+              class="night-arc"
+              stroke-dasharray={`${C}`}
+              stroke-dashoffset={`${C - arcLen}`}
+              transform="rotate(240 100 100)"
+              data-night-arc
+              data-arc={arcLen}
+              data-circ={C}
+            />
+            <g class="reset-mark" transform="rotate(90 100 100)">
+              <circle cx="100" cy="28" r="4.5" />
+            </g>
+            <text x="150" y="104" class="dial-label">3am</text>
+            <line x1="100" y1="100" x2="100" y2="58" class="hand hand--hour" data-hand-hour transform="rotate(225 100 100)" />
+            <line x1="100" y1="106" x2="100" y2="34" class="hand hand--min" data-hand-min transform="rotate(180 100 100)" />
+            <circle cx="100" cy="100" r="4" class="hub" />
+          </svg>
+          <div class="clock-read">
+            <p class="clock-time"><time data-clock-time>7:30 am</time></p>
+            <p class="clock-caption" data-clock-caption>7:30. Three done, one in progress. The report is waiting.</p>
+          </div>
+        </div>
+      </div>
+
+      <ol class="steps">
+        <li class="step glass" data-step="0">
+          <p class="step-time">11:41 pm</p>
+          <h3>Mine</h3>
+          <p>Argos reads your agent sessions, notes, TODO comments and issues, and ranks the ideas you keep coming back to. Keys, tokens and email addresses are redacted first.</p>
+        </li>
+        <li class="step glass" data-step="1">
+          <p class="step-time">11:42 pm</p>
+          <h3>Pick</h3>
+          <p>An agent picks tonight's work: unfinished, worth doing, and doable alone in a few hours. Each idea is grilled into a <code>SPEC.md</code>, with the agent answering its own questions from your notes.</p>
+        </li>
+        <li class="step glass" data-step="2">
+          <p class="step-time">11:42 pm to 7:30 am</p>
+          <h3>Build</h3>
+          <p>Every agent works in parallel. When one hits its limit, its work is saved and the next takes the task over from <code>NOTES.md</code>. When a window resets, that agent comes back.</p>
+          <div class="lanes" aria-label="Example night: when each agent worked and where it hit its limit">
+            <div class="lanes-inner" data-lanes>
+              {lanes.map((lane) => (
+                <div class="lane" style={`--c: ${lane.color}`}>
+                  <span class="lane-name">{lane.name}</span>
+                  <span class="lane-track">
+                    {lane.segs.map((s) => (
+                      <span
+                        class:list={['seg', s.limit && 'seg--limit']}
+                        style={`left: ${toPct(s.from)}%; width: ${toPct(s.to) - toPct(s.from)}%`}
+                      />
+                    ))}
+                  </span>
+                </div>
+              ))}
+              <div class="lane-axis" aria-hidden="true">
+                <span style={`left: ${toPct(0)}%`}>11pm</span>
+                <span style={`left: ${toPct(240)}%`}>3am</span>
+                <span style={`left: ${toPct(510)}%`}>7:30</span>
+              </div>
+            </div>
+            <p class="lane-key"><span class="key-limit" aria-hidden="true"></span> hit its limit, task handed to the next agent</p>
+          </div>
+        </li>
+        <li class="step glass" data-step="3">
+          <p class="step-time">7:30 am</p>
+          <h3>Report</h3>
+          <p>One report: what it picked and why, what got done, and where each result is. It is rewritten after every save, so it is ready even if the night ends early.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .night {
+    background:
+      radial-gradient(60% 50% at 15% 40%, rgb(91 91 240 / 0.14), transparent 70%),
+      var(--bg);
+    padding-bottom: clamp(40px, 6vw, 80px);
+  }
+  .night-pin { padding-block: 24px clamp(48px, 8vw, 96px); }
+  .night-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(24px, 4vw, 64px);
+    align-items: center;
+  }
+  .clock { display: grid; gap: 20px; padding: clamp(20px, 3vw, 36px); justify-items: center; }
+  .dial { width: min(100%, 320px); height: auto; overflow: visible; }
+  .dial-face { fill: color-mix(in srgb, var(--bg) 60%, transparent); stroke: var(--line-strong); stroke-width: 1; }
+  .tick { stroke: var(--fg-faint); stroke-width: 1; }
+  .tick--hour { stroke: var(--fg-muted); stroke-width: 2; }
+  .night-arc { fill: none; stroke: var(--indigo); stroke-width: 6; stroke-linecap: round; opacity: 0.85; }
+  .reset-mark circle { fill: var(--accent); }
+  .dial-label { fill: var(--accent); font: 600 11px var(--font-body); letter-spacing: 0.04em; }
+  .hand { stroke: var(--fg); stroke-linecap: round; }
+  .hand--hour { stroke-width: 5; }
+  .hand--min { stroke-width: 2.5; stroke: var(--accent); }
+  .hub { fill: var(--fg); }
+  .clock-read { text-align: center; display: grid; gap: 8px; }
+  .clock-time {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .clock-caption { color: var(--fg-muted); max-width: 34ch; min-height: 3.2em; margin-inline: auto; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .step { padding: 20px 24px; display: grid; gap: 6px; }
+  .step-time { font-family: var(--font-mono); font-size: var(--step--1); color: var(--accent); font-variant-numeric: tabular-nums; }
+  .step h3 { font-family: var(--font-display); font-size: var(--step-2); font-weight: 500; letter-spacing: -0.02em; }
+  .step > p:not(.step-time) { color: var(--fg-muted); max-width: 58ch; }
+  .step code { color: var(--fg); }
+
+  .lanes { margin-top: 10px; display: grid; gap: 10px; }
+  .lanes-inner { display: grid; gap: 9px; --p: 1; }
+  .lane { display: grid; grid-template-columns: 6.8em minmax(0, 1fr); align-items: center; gap: 12px; font-size: var(--step--1); }
+  .lane-name { color: var(--c); font-weight: 600; }
+  .lane-track {
+    position: relative; height: 10px; border-radius: 99px; background: var(--line);
+    clip-path: inset(-6px calc((1 - var(--p)) * 100%) -6px 0);
+  }
+  .seg {
+    position: absolute; top: 0; bottom: 0;
+    background: var(--c); border-radius: 99px;
+    box-shadow: 0 0 12px -3px var(--c);
+  }
+  .seg--limit::after {
+    content: ''; position: absolute; right: -3px; top: -4px; bottom: -4px; width: 4px;
+    border-radius: 2px; background: var(--fg);
+  }
+  .lane-axis { position: relative; height: 1.2em; margin-left: calc(6.8em + 12px); font-size: 0.72rem; color: var(--fg-faint); font-family: var(--font-mono); }
+  .lane-axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .lane-axis span:first-child { transform: none; }
+  .lane-axis span:last-child { transform: translateX(-100%); }
+  .lane-key { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--fg-muted); }
+  .key-limit { width: 4px; height: 14px; border-radius: 2px; background: var(--fg); }
+
+  @media (max-width: 899px) {
+    .night-grid { grid-template-columns: 1fr; align-items: start; }
+    .clock-col { position: sticky; top: 76px; z-index: 3; }
+    .clock { grid-template-columns: 88px minmax(0, 1fr); justify-items: start; align-items: center; padding: 12px 16px; gap: 14px; }
+    .dial { width: 88px; }
+    .dial-label { display: none; }
+    .clock-read { text-align: left; gap: 2px; }
+    .clock-time { font-size: var(--step-3); }
+    .clock-caption { font-size: var(--step--1); min-height: 0; margin: 0; line-height: 1.4; }
+    .lane { grid-template-columns: 5.6em minmax(0, 1fr); }
+    .lane-axis { margin-left: calc(5.6em + 12px); }
+  }
+</style>

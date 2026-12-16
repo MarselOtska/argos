@@ -1,0 +1,64 @@
+---
+import CopyCommand from './CopyCommand.astro';
+
+const steps = [
+  { cmd: 'argosctl status', what: 'Which agents you have, and how much is left.' },
+  { cmd: 'argosctl ideas', what: 'What it would pick from, ranked.' },
+  { cmd: 'argosctl run --until 07:30', what: 'Go to sleep.' },
+  { cmd: 'argosctl report', what: 'In the morning: what got done, and where.' },
+];
+---
+<section class="install section" id="install" aria-labelledby="install-title">
+  <div class="wrap install-grid">
+    <div class="section-head install-head">
+      <h2 id="install-title">Tonight, then</h2>
+      <p>One binary. It runs the agents already on your <code>PATH</code>, with the logins you already have.</p>
+    </div>
+
+    <div class="install-body">
+      <div class="get">
+        <h3>Install</h3>
+        <p class="hint">Build from source with Git and stable Rust.</p>
+        <CopyCommand class="glass" command="cargo install --locked --git https://github.com/MarselOtska/argos argosctl" />
+      </div>
+
+      <div class="quick">
+        <h3>Quick start</h3>
+        <ol class="quick-steps">
+          {steps.map((s) => (
+            <li>
+              <CopyCommand class="glass" command={s.cmd} />
+              <p>{s.what}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="hint">
+          Something specific in mind? Give it as the first prompt: <code>argosctl run "research how every coding agent reports its usage limits" --until 08:00</code>.
+          Queue an idea for the next night with <code>argosctl pin</code>. Leave the laptop plugged in with the lid open; Argos keeps it awake until the night ends.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .install {
+    background:
+      radial-gradient(80% 60% at 50% 0%, rgb(91 91 240 / 0.16), transparent 70%),
+      var(--bg-deep);
+  }
+  .install-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 80px); }
+  .install-head { margin: 0; align-content: start; }
+  .install-head code { color: var(--fg); }
+  .install-body { display: grid; gap: 44px; min-width: 0; }
+  .get, .quick { display: grid; gap: 14px; min-width: 0; }
+  .get :global(.cmd), .quick :global(.cmd) { border-radius: 16px; }
+  .quick-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: q; }
+  .quick-steps li { display: grid; gap: 6px; min-width: 0; }
+  .quick-steps p { color: var(--fg-muted); font-size: var(--step--1); padding-left: 20px; }
+  .hint { color: var(--fg-muted); font-size: var(--step--1); max-width: 70ch; }
+  .hint code { color: var(--fg); overflow-wrap: anywhere; }
+  @media (max-width: 899px) {
+    .install-grid { grid-template-columns: 1fr; }
+  }
+</style>

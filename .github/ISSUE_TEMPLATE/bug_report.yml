@@ -1,0 +1,52 @@
+name: Bug report
+description: Something does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. Remove secrets, private paths, notes and
+        proprietary code from anything you paste. For a security problem, use
+        the private report link instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, and what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The smallest set of steps, ideally in an empty folder.
+      placeholder: |
+        1. argosctl init
+        2. argosctl run --dry-run
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Argos version
+      description: Output of `argosctl --version`.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [macOS, Linux, Windows, Other]
+    validations:
+      required: true
+  - type: input
+    id: agents
+    attributes:
+      label: Agents involved
+      description: For example Claude Code, Codex, Gemini CLI.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output or report
+      description: Relevant output, or the part of REPORT.md. Redact anything private.
+      render: shell

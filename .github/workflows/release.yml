@@ -1,0 +1,64 @@
+name: Release binaries
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --locked --workspace
+      - run: cargo build --locked --release -p argosctl
+      - name: Verify and package
+        shell: bash
+        run: |
+          set -euo pipefail
+          host=$(rustc -vV | awk '/^host:/ {print $2}')
+          name="argosctl-$host"
+          exe=argosctl
+          if [[ "$RUNNER_OS" == Windows ]]; then exe=argosctl.exe; fi
+          version=$("target/release/$exe" --version | tr -d '\r')
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            test "$version" = "argosctl ${GITHUB_REF_NAME#v}"
+          fi
+          mkdir -p "$name" out
+          cp "target/release/$exe" LICENSE NOTICE README.md "$name/"
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            powershell.exe -NoProfile -Command "Compress-Archive -Path '$name' -DestinationPath 'out/$name.zip'"
+          else
+            tar -czf "out/$name.tar.gz" "$name"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: argosctl-${{ matrix.os }}
+          path: out/*
+          if-no-files-found: error
+  publish:
+    if: github.ref_type == 'tag'
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish archives and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum *.tar.gz *.zip > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Argos $GITHUB_REF_NAME" --notes "Download the archive for your platform and verify it with SHA256SUMS. Extract it and run \`argosctl --help\`. Binaries are unsigned. See the [changelog](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/CHANGELOG.md) for details." \
+            *.tar.gz *.zip SHA256SUMS

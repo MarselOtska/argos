@@ -1,0 +1,79 @@
+---
+import Icon from './Icons.astro';
+
+interface Props {
+  command: string;
+  note?: string;
+  class?: string;
+}
+const { command, note, class: cls = '' } = Astro.props;
+---
+<div class:list={['cmd', cls]}>
+  <span class="cmd-prompt" aria-hidden="true">$</span>
+  <code class="cmd-text">{command}</code>
+  {note && <span class="cmd-note">{note}</span>}
+  <button type="button" class="copy-btn" data-copy={command} aria-label={`Copy command: ${command}`}>
+    <span class="idle"><Icon name="copy" /></span>
+    <span class="ok"><Icon name="check" /></span>
+  </button>
+  <span class="sr-only" aria-live="polite" data-copy-status></span>
+</div>
+
+<style>
+  .cmd {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 8px 8px 8px 20px;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    min-width: 0;
+  }
+  .cmd-prompt { color: var(--fg-faint); }
+  .cmd-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    color: var(--fg);
+    font-size: 1em;
+  }
+  .cmd-note {
+    flex: none;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    letter-spacing: 0.01em;
+    color: var(--fg-muted);
+    border: 1px dashed var(--line-strong);
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+  @media (max-width: 420px) {
+    .cmd-note { display: none; }
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-copy]');
+  buttons.forEach((btn) => {
+    if (btn.dataset.bound) return;
+    btn.dataset.bound = '1';
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy ?? '';
+      const status = btn.parentElement?.querySelector<HTMLElement>('[data-copy-status]');
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.setAttribute('data-copied', '');
+        if (status) status.textContent = 'Copied to clipboard';
+      } catch {
+        if (status) status.textContent = 'Copy failed. Select the command and copy it by hand.';
+      }
+      window.setTimeout(() => {
+        btn.removeAttribute('data-copied');
+        if (status) status.textContent = '';
+      }, 1800);
+    });
+  });
+</script>

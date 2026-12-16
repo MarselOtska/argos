@@ -1,0 +1,74 @@
+---
+import Icon from './Icons.astro';
+---
+<header class="nav-shell">
+  <nav class="nav glass glass--strong wrap" aria-label="Primary">
+    <a class="brand" href="#top" aria-label="Argos, back to top">
+      <svg viewBox="0 0 128 128" aria-hidden="true" class="brand-mark">
+        <path d="M10 64 C 34 28, 94 28, 118 64 C 94 100, 34 100, 10 64 Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/>
+        <circle cx="64" cy="64" r="22" fill="var(--indigo)"/>
+        <path d="M70 52 A 13 13 0 1 0 70 76 A 10 10 0 1 1 70 52 Z" fill="var(--ink)"/>
+        <circle cx="40" cy="22" r="4" fill="currentColor"/><circle cx="64" cy="14" r="5" fill="currentColor"/><circle cx="88" cy="22" r="4" fill="currentColor"/>
+      </svg>
+      <span>Argos</span>
+    </a>
+    <ul class="links">
+      <li><a href="#night">Night shift</a></li>
+      <li><a href="#report">Morning report</a></li>
+      <li><a href="#safety">Safety</a></li>
+      <li><a href="#install">Install</a></li>
+    </ul>
+    <a class="gh" href="https://github.com/MarselOtska/argos" aria-label="Argos on GitHub">
+      <Icon name="github" /><span>GitHub</span>
+    </a>
+  </nav>
+</header>
+
+<style>
+  .nav-shell {
+    position: fixed;
+    inset: 14px 0 auto 0;
+    z-index: 50;
+    pointer-events: none;
+  }
+  .nav {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 8px 8px 8px 18px;
+    border-radius: 999px;
+    max-width: 980px;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+  }
+  .brand-mark { width: 30px; height: 30px; color: var(--accent); }
+  .links {
+    display: flex; gap: 4px; list-style: none; margin: 0 0 0 auto; padding: 0;
+  }
+  .links a {
+    display: block; padding: 8px 14px; border-radius: 999px;
+    text-decoration: none; color: var(--fg-muted); font-size: 0.94rem;
+    transition: color 0.2s, background-color 0.2s;
+  }
+  .links a:hover { color: var(--fg); background: var(--line); }
+  .gh {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0 16px; min-height: 40px; border-radius: 999px;
+    background: var(--fg); color: var(--bg);
+    text-decoration: none; font-weight: 600; font-size: 0.94rem;
+  }
+  .gh:hover { color: var(--bg); background: var(--accent-strong); }
+  .gh svg { width: 17px; height: 17px; }
+  @media (max-width: 760px) {
+    .links { display: none; }
+    .gh { margin-left: auto; }
+  }
+</style>

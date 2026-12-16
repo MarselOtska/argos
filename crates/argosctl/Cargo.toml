@@ -1,0 +1,26 @@
+[package]
+name = "argosctl"
+description = "Spend the tokens you would waste: coding agents work through your ideas while you sleep"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[[bin]]
+name = "argosctl"
+path = "src/main.rs"
+
+[dependencies]
+argosctl-core.workspace = true
+clap.workspace = true
+
+[dev-dependencies]
+chrono.workspace = true
+rusqlite.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

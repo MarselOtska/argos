@@ -1,0 +1,200 @@
+---
+type Agent = 'claude' | 'codex' | 'gemini';
+const label: Record<Agent, string> = { claude: 'Claude Code', codex: 'Codex', gemini: 'Gemini' };
+
+const tasks: {
+  name: string;
+  kind: string;
+  why: string;
+  status: 'done' | 'progress';
+  at: string;
+  agents: Agent[];
+  handoff?: string;
+  where: string;
+  whereKind: 'folder' | 'branch';
+  diff: string;
+}[] = [
+  {
+    name: 'flaky-replay-test',
+    kind: 'fix',
+    why: 'a fix in one of your repositories',
+    status: 'done',
+    at: '1:12',
+    agents: ['gemini'],
+    where: '2026-12-08-flaky-replay-test',
+    whereKind: 'branch',
+    diff: '+31 −9 lines',
+  },
+  {
+    name: 'usage-limits-research',
+    kind: 'research',
+    why: 'you said “look into this later” twice',
+    status: 'done',
+    at: '3:02',
+    agents: ['codex', 'gemini'],
+    handoff: 'Codex hit its limit at 1:38',
+    where: 'usage-limits-research/',
+    whereKind: 'folder',
+    diff: '+352 lines',
+  },
+  {
+    name: 'menu-bar-moon',
+    kind: 'build',
+    why: 'came up in 4 sessions and ideas.md this week',
+    status: 'done',
+    at: '4:31',
+    agents: ['claude', 'codex'],
+    handoff: 'Claude hit its limit at 2:14',
+    where: 'menu-bar-moon/',
+    whereKind: 'folder',
+    diff: '+741 −22 lines',
+  },
+  {
+    name: 'sessions-search',
+    kind: 'build',
+    why: '“I keep losing old chats”, 3 times in November',
+    status: 'progress',
+    at: '7:30',
+    agents: ['gemini', 'claude'],
+    handoff: 'Gemini hit its limit at 5:46',
+    where: 'sessions-search/',
+    whereKind: 'folder',
+    diff: '+389 lines',
+  },
+];
+---
+<section class="report section" id="report" aria-labelledby="report-title">
+  <div class="wrap report-grid">
+    <div class="section-head report-head">
+      <h2 id="report-title">The morning report</h2>
+      <p>
+        Coffee first, then one page. What it picked and why, which agent built each task, where an agent ran out and who took over, and where every result is.
+      </p>
+      <ul class="report-notes">
+        <li>Each task folder is a git repository with a checkpoint commit per run, so <code>git log</code> shows how the night went.</li>
+        <li>A fix to your own repository lands on a local branch and is never pushed.</li>
+        <li>Answers the agent could not back with your notes are marked as guesses and listed first.</li>
+      </ul>
+    </div>
+
+    <article class="sheet glass glass--strong" data-report aria-label="Example morning report">
+      <header class="sheet-top" data-r>
+        <div>
+          <p class="sheet-date">Wednesday, 7:30 am</p>
+          <h3 class="sheet-title">Good morning</h3>
+        </div>
+        <svg viewBox="0 0 128 128" class="sheet-mark" aria-hidden="true">
+          <path d="M10 64 C 34 28, 94 28, 118 64 C 94 100, 34 100, 10 64 Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/>
+          <circle cx="64" cy="64" r="22" fill="var(--indigo)"/>
+          <path d="M70 52 A 13 13 0 1 0 70 76 A 10 10 0 1 1 70 52 Z" fill="var(--ink)"/>
+        </svg>
+      </header>
+
+      <dl class="stats" data-r>
+        <div><dt>done</dt><dd>3</dd></div>
+        <div><dt>in progress</dt><dd>1</dd></div>
+        <div><dt>agent runs</dt><dd>19</dd></div>
+        <div><dt>limits hit</dt><dd>3</dd></div>
+      </dl>
+
+      <ol class="tasks">
+        {tasks.map((t) => (
+          <li class="task" data-r>
+            <div class="task-main">
+              <p class="task-name">
+                <span class:list={['status', `status--${t.status}`]}>{t.status === 'done' ? 'Done' : 'In progress'}</span>
+                <code>{t.name}</code>
+                <span class="task-kind">{t.kind}</span>
+              </p>
+              <p class="task-why">Picked because {t.why}.</p>
+              <p class="task-agents">
+                {t.agents.map((a, i) => (
+                  <>
+                    {i > 0 && <svg class="handoff-arrow" viewBox="0 0 24 24" role="img" aria-label="then"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>}
+                    <span class="agent" style={`--c: var(--${a})`}>{label[a]}</span>
+                  </>
+                ))}
+                {t.handoff && <span class="handoff-note">{t.handoff}</span>}
+              </p>
+            </div>
+            <div class="task-meta">
+              <span class="where">
+                <span class="where-kind">{t.whereKind}</span>
+                <code>{t.where}</code>
+              </span>
+              <span class="diff">{t.diff}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="sheet-foot" data-r>
+        Keep it, throw it away, or continue it the next night with <code>argosctl pin "continue sessions-search"</code>.
+      </p>
+    </article>
+  </div>
+</section>
+
+<style>
+  .report {
+    background: radial-gradient(70% 60% at 85% 50%, rgb(255 138 61 / 0.08), transparent 70%), var(--bg);
+  }
+  .report-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(32px, 5vw, 80px);
+    align-items: start;
+  }
+  .report-head { position: sticky; top: 120px; margin: 0; }
+  .report-notes { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; color: var(--fg-muted); max-width: 48ch; }
+  .report-notes li { padding-left: 18px; position: relative; }
+  .report-notes li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 7px; height: 7px; border-radius: 50%; background: var(--indigo); }
+  .report-notes code { color: var(--fg); }
+
+  .sheet { padding: clamp(20px, 3vw, 36px); display: grid; gap: 22px; }
+  .sheet-top { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+  .sheet-date { font-family: var(--font-mono); font-size: var(--step--1); color: var(--accent); }
+  .sheet-title { font-family: var(--font-display); font-size: var(--step-3); font-weight: 500; letter-spacing: -0.03em; }
+  .sheet-mark { width: 56px; height: 56px; color: var(--accent); flex: none; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 0; background: var(--line); border-radius: 14px; overflow: hidden; }
+  .stats div { background: color-mix(in srgb, var(--bg) 70%, transparent); padding: 12px 14px; display: flex; flex-direction: column-reverse; gap: 2px; }
+  .stats dt { font-size: 0.8rem; color: var(--fg-muted); }
+  .stats dd { margin: 0; font-family: var(--font-display); font-size: var(--step-2); line-height: 1; font-variant-numeric: lining-nums; }
+
+  .tasks { list-style: none; margin: 0; padding: 0; display: grid; }
+  .task {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px;
+    padding: 16px 0; border-top: 1px solid var(--line);
+  }
+  .task-main { display: grid; gap: 6px; min-width: 0; }
+  .task-name { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+  .task-name code { font-size: 1rem; color: var(--fg); overflow-wrap: anywhere; }
+  .status { font-size: 0.74rem; font-weight: 600; padding: 2px 9px; border-radius: 99px; }
+  .status--done { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent-strong); }
+  .status--progress { border: 1px dashed var(--line-strong); color: var(--fg-muted); }
+  .task-kind { font-size: 0.8rem; color: var(--fg-faint); }
+  .task-why { font-size: var(--step--1); color: var(--fg-muted); }
+  .task-agents { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: var(--step--1); }
+  .agent { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--c); }
+  .agent::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+  .handoff-arrow { color: var(--fg-faint); width: 16px; height: 16px; }
+  .handoff-note { color: var(--fg-muted); font-family: var(--font-mono); font-size: 0.76rem; border: 1px solid var(--line-strong); border-radius: 99px; padding: 1px 9px; }
+  .task-meta { display: grid; gap: 4px; justify-items: end; text-align: right; font-size: 0.8rem; }
+  .where { display: grid; justify-items: end; }
+  .where-kind { color: var(--fg-faint); font-size: 0.72rem; }
+  .where code { color: var(--fg); font-size: 0.8rem; overflow-wrap: anywhere; }
+  .diff { font-family: var(--font-mono); color: var(--fg-muted); }
+  .sheet-foot { font-size: var(--step--1); color: var(--fg-muted); border-top: 1px solid var(--line); padding-top: 16px; }
+  .sheet-foot code { color: var(--fg); overflow-wrap: anywhere; }
+
+  @media (max-width: 899px) {
+    .report-grid { grid-template-columns: 1fr; }
+    .report-head { position: static; }
+  }
+  @media (max-width: 560px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .task { grid-template-columns: 1fr; }
+    .task-meta { justify-items: start; text-align: left; grid-auto-flow: column; justify-content: start; gap: 14px; align-items: end; }
+    .where { justify-items: start; }
+  }
+</style>

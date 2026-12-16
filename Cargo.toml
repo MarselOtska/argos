@@ -1,0 +1,45 @@
+[workspace]
+resolver = "3"
+members = ["crates/argosctl-core", "crates/argosctl"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+repository = "https://github.com/MarselOtska/argos"
+
+[workspace.dependencies]
+argosctl-core = { path = "crates/argosctl-core", version = "0.1.0" }
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+chrono-tz = "0.10"
+clap = { version = "4", features = ["derive"] }
+ctrlc = { version = "3", features = ["termination"] }
+dirs = "7"
+libc = "0.2"
+regex = "1"
+rusqlite = { version = "0.44", features = ["bundled", "hooks"] }
+ruzstd = "0.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+toml = "1.0"
+walkdir = "3"
+windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_Security", "Win32_System_Diagnostics_ToolHelp", "Win32_System_JobObjects", "Win32_System_Power", "Win32_System_Threading"] }
+
+# The core uses `unsafe` for libc and Win32 calls, so it is denied here and
+# allowed only on those modules (see crates/argosctl-core/src/lib.rs).
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+# argosctl stays alive all night beside the agents it runs: a smaller binary
+# maps fewer pages.
+[profile.release]
+opt-level = "s"
+codegen-units = 1
+lto = "thin"
+strip = true
