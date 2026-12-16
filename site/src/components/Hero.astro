@@ -1,6 +1,6 @@
 ---
 import HeroEye from './HeroEye';
-import Icon from './Icons.astro';
+
 
 // Deterministic star field for the static poster (no-WebGL / reduced-motion).
 let seed = 11;
@@ -13,8 +13,9 @@ const stars = Array.from({ length: 70 }, () => ({
 }));
 ---
 <section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap composition">
   <div class="hero-stage" data-hero-stage>
-    <svg class="poster" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A large open eye with a crescent-moon pupil, surrounded by small stars that are also eyes.">
+    <svg class="poster" viewBox="300 -120 1000 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A large open eye with a crescent-moon pupil, surrounded by small stars that are also eyes.">
       <defs>
         <linearGradient id="p-iris" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stop-color="#9DB8FF" />
@@ -53,84 +54,82 @@ const stars = Array.from({ length: 70 }, () => ({
         <circle cx="88" cy="22" r="2.2" fill="#9DB8FF" />
       </g>
     </svg>
-    <HeroEye client:visible />
+    <HeroEye client:load />
+    <svg class="dial" viewBox="-320 -320 640 640" aria-hidden="true">
+      <g fill="none" stroke="currentColor">
+        <circle r="271" opacity=".34"/><circle r="265" opacity=".18"/>
+        <circle r="214" stroke-dasharray="1 5" opacity=".45"/>
+        <ellipse rx="315" ry="116" transform="rotate(-32)" opacity=".36"/>
+        <ellipse rx="315" ry="116" transform="rotate(32)" opacity=".21"/>
+        <circle r="245" stroke-width="12" stroke-dasharray="1 5.414" opacity=".33"/>
+        <g class="hours">
+          {Array.from({ length: 24 }, (_, i) => <path d="M0 -253V-237" transform={`rotate(${i * 15})`} opacity={i % 3 ? .45 : 1}/>)}
+        </g>
+      </g>
+      <g text-anchor="middle" fill="currentColor">
+        <text y="-285">00</text><text x="292" y="5">06</text>
+        <text y="297">12</text><text x="-292" y="5">18</text>
+      </g>
+      <g class="orbit"><circle cx="271" r="5" fill="#ffdb9c"/><circle cx="271" r="11" fill="none" stroke="#ffdb9c" opacity=".45"/></g>
+    </svg>
   </div>
 
-  <div class="hero-copy wrap">
-    <h1 id="hero-title">
-      <span class="h-line">You sleep.</span>
-      <span class="h-line h-em"><em>Argos</em> watches.</span>
-    </h1>
+  <div class="hero-copy">
+    <a class="version" href="https://github.com/MarselOtska/argos/releases/latest">Argos 0.1.0 <span>/</span> Open source CLI</a>
+    <h1 id="hero-title"><span class="h-line">Go to sleep.</span><span class="h-line"><em>Wake to code.</em></span></h1>
     <div class="hero-side">
-      <p class="lede">
-        Your AI subscription resets overnight with part of it unused. Argos spends it: it reads your notes and agent sessions, picks the ideas you never got to, and your coding agents build them while you sleep.
-      </p>
+      <p>Argos puts your coding agents to work overnight. Pick a task, set a stop time, and review the changes in the morning.</p>
       <div class="hero-actions">
-        <a class="btn glass" href="#install">Install Argos</a>
-        <a class="btn btn--solid" href="https://github.com/MarselOtska/argos">
-          <Icon name="github" /> Read the source
-        </a>
+        <a class="download" href="#install">Get Argos <span aria-hidden="true">↓</span></a>
+        <a class="sample" href="#report">See a sample report <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </div>
+  </div>
+  <div class="wrap horizon" aria-label="Example overnight schedule">
+    <span>23:00 <b>Start</b></span><i></i><span>07:30 <b>Review</b></span>
+  </div>
 </section>
-
 <style>
-  .hero {
-    position: relative;
-    min-height: 100svh;
-    display: grid;
-    align-items: end;
-    padding-block: 120px clamp(40px, 6vw, 72px);
-    overflow: hidden;
-    background:
-      radial-gradient(120% 70% at 50% 110%, rgb(91 91 240 / 0.22), transparent 60%),
-      radial-gradient(80% 60% at 50% 30%, rgb(157 184 255 / 0.06), transparent 70%),
-      var(--bg);
-  }
-  .hero-stage {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-  }
-  .poster {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    transition: opacity 0.9s var(--ease-out);
-  }
-  :global(.hero-stage[data-live]) .poster { opacity: 0; }
-  .hero-stage::after {
-    /* scrim so the headline and lede keep AA contrast over the 3D scene */
-    content: '';
-    position: absolute;
-    inset: 40% 0 0 0;
-    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg) 88%, transparent) 62%);
-    pointer-events: none;
-  }
-  .hero-copy {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: clamp(28px, 5vw, 72px);
-    align-items: end;
-  }
-  h1 {
-    font-size: var(--step-5);
-    font-weight: 500;
-    line-height: 0.95;
-    letter-spacing: -0.035em;
-  }
-  .h-line { display: block; }
-  .h-em { color: var(--accent); }
-  .h-em em { font-weight: 600; }
-  .hero-side { display: grid; gap: 28px; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  @media (max-width: 860px) {
-    .hero-copy { grid-template-columns: 1fr; }
-    .hero { align-items: end; padding-top: 52svh; }
-    .hero-actions .btn { width: 100%; justify-content: center; }
+  .hero { position:relative; isolation:isolate; display:grid; align-content:center; min-height:100svh; overflow:hidden; padding:108px 0 92px; background:radial-gradient(ellipse at 76% 50%,#203361 0%,#101930 27%,transparent 57%),#070b15; color:#f7f5ee; }
+  .hero::before { content:""; position:absolute; inset:0; z-index:-1; background-image:radial-gradient(#bed4ff80 .65px,transparent 1px),radial-gradient(#fff5 .5px,transparent 1px);background-size:97px 89px,137px 131px;background-position:13px 10px,60px 41px;mask-image:linear-gradient(90deg,transparent,#000); }
+  .composition { display:grid; grid-template-columns: 1fr 1fr; align-items:center; }
+  .hero-stage { grid-area:1/2; position:relative; width:min(108%, 76svh); justify-self:center; aspect-ratio:1; }
+  .poster,.dial { position:absolute; inset:0; width:100%;height:100%; pointer-events:none; }
+  .poster { transition:opacity .6s; }
+  .hero-stage[data-live] .poster { opacity:0 }
+  .dial { color:#bcd3ff; font: 12px var(--font-mono); letter-spacing:.1em; }
+  .orbit { transform:rotate(-52deg); filter:drop-shadow(0 0 6px #ffbd65); }
+  @media(prefers-reduced-motion:no-preference){.orbit{animation:drift 96s linear infinite} @keyframes drift{to{transform:rotate(308deg)}}}
+  .hero-copy { grid-area:1/1; position:relative; z-index:1; }
+  .version,.horizon { font:500 .72rem/1.4 var(--font-mono); letter-spacing:.095em; text-transform:uppercase; color:#bed1fb; }
+  .version { display:inline-flex; align-items:center; gap:13px; text-decoration:none; }
+  .version span { color:#6b7d9d; }
+  h1 { margin:clamp(32px,4vw,60px) 0 24px; color:inherit; font-size:clamp(64px,7.88vw,118px); font-weight:390; line-height:.94; letter-spacing:-.045em; }
+  .h-line { display:block; white-space:nowrap; }
+  em { font-weight:350; color:#b6ccff; }
+  .hero-side p { font-size:clamp(17px,1.36vw,21px);line-height:1.55;letter-spacing:-.019em;max-width:41ch;color:#bac4d7; }
+  .hero-actions { display:flex;align-items:center;gap:clamp(20px,2.4vw,38px);margin-top:36px; }
+  .hero-actions a { display:inline-flex;align-items:center;gap:12px;font-size:1rem;font-weight:520;letter-spacing:-.02em;color:inherit;text-decoration:none;min-height:52px; }
+  .hero-actions .download { background:#f6f5ef;color:#091327;border-radius:32px;padding:0 25px;gap:28px;transition:background .22s; }
+  .download:hover { background:#c5d6ff; }
+  .hero-actions span {font-size:1.25em;transition:transform .25s;}
+  .download:hover span {transform:translateY(3px)}
+  .sample:hover span {transform:translate(2px,-2px)}
+  .horizon {position:absolute;bottom:36px;left:0;right:0;display:flex;align-items:center;gap:20px;}
+  .horizon b {font-weight:400;color:#8f9db8;margin-left:10px;}
+  .horizon i {flex:1;height:12px;background:linear-gradient(#abc4fc45,#abc4fc45) center/100% 1px no-repeat,repeating-linear-gradient(90deg,#abc4fc57 0 1px,transparent 1px 5%) center/100% 7px no-repeat;}
+  @media(max-width:850px){
+    .hero{padding:80px 0 74px;background:radial-gradient(ellipse at 50% 24%,#203361,transparent 47%),#070b15;}
+    .composition{display:flex;flex-direction:column;}
+    .hero-stage{width:min(87vw,40svh,440px);margin:0 auto 12px;}
+    .hero-copy{text-align:center;}
+    .version{font-size:.62rem;}
+    h1{font-size:clamp(46px,13.2vw,86px);margin:24px 0 14px;}
+    .hero-side p{margin:auto;font-size:16px;max-width:36ch;}
+    .hero-actions{justify-content:center;gap:18px;margin-top:22px;flex-wrap:wrap;}
+    .hero-actions a{font-size:14px;gap:5px;min-height:46px;}
+    .hero-actions .download{padding:0 18px;gap:12px;}
+    .horizon{bottom:22px;font-size:10px;gap:12px;}
   }
 </style>

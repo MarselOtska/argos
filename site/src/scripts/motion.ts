@@ -74,7 +74,7 @@ function nightShift(gsap: G) {
     });
     tl.fromTo(clock, { m: 0 }, { m: NIGHT_SPAN, duration: D, ease: 'none', onUpdate: () => render(clock.m) }, 0);
     const reveal = { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9 };
-    gsap.set(steps, { opacity: 0.12, y: 40, filter: 'blur(6px)' });
+    gsap.set(steps, { opacity: 0.6, y: 12 });
     tl.to(steps[0]!, reveal, at(10));
     tl.to(steps[1]!, reveal, at(41));
     tl.to(steps[2]!, reveal, at(60));
@@ -100,7 +100,7 @@ function morningReport(gsap: G) {
     scrollTrigger: { trigger: sheet, start: 'top 72%', once: true },
     defaults: { ease: 'expo.out' },
   });
-  tl.from(sheet, { clipPath: 'inset(0% 0% 100% 0% round 22px)', duration: 1.1 })
-    .from(parts, { y: 28, opacity: 0, filter: 'blur(8px)', duration: 0.9, stagger: 0.11 }, 0.2)
+  tl.from(sheet, { clipPath: 'inset(0% 0% 100% 0% round 22px)', duration: 0.65 })
+    .from(parts, { y: 12, opacity: 0, duration: 0.45, stagger: 0.05 }, 0.2)
     .from(agents, { x: -10, opacity: 0, duration: 0.6, stagger: 0.05 }, 0.6);
 }

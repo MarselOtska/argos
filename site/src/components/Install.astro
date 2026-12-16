@@ -11,14 +11,21 @@ const steps = [
 <section class="install section" id="install" aria-labelledby="install-title">
   <div class="wrap install-grid">
     <div class="section-head install-head">
-      <h2 id="install-title">Tonight, then</h2>
-      <p>One binary. It runs the agents already on your <code>PATH</code>, with the logins you already have.</p>
+      <h2 id="install-title">Your first <em>night.</em></h2>
+      <p>Argos works with the coding agents you already use. Download the CLI, extract it, and put <code>argosctl</code> on your <code>PATH</code>.</p>
+      <div class="downloads">
+        <h3>Download v0.1.0</h3>
+        <a href="https://github.com/MarselOtska/argos/releases/download/v0.1.0/argosctl-aarch64-apple-darwin.tar.gz">macOS <span>Apple silicon ↓</span></a>
+        <a href="https://github.com/MarselOtska/argos/releases/download/v0.1.0/argosctl-x86_64-pc-windows-msvc.zip">Windows <span>x64 ↓</span></a>
+        <a href="https://github.com/MarselOtska/argos/releases/download/v0.1.0/argosctl-x86_64-unknown-linux-gnu.tar.gz">Linux <span>x64 · glibc ↓</span></a>
+        <small>Unsigned builds · <a href="https://github.com/MarselOtska/argos/releases/download/v0.1.0/SHA256SUMS">Verify SHA-256 checksums</a></small>
+      </div>
     </div>
 
     <div class="install-body">
       <div class="get">
-        <h3>Install</h3>
-        <p class="hint">Build from source with Git and stable Rust.</p>
+        <h3>Build from source</h3>
+        <p class="hint">Requires Git and stable Rust.</p>
         <CopyCommand class="glass" command="cargo install --locked --git https://github.com/MarselOtska/argos argosctl" />
       </div>
 
@@ -42,6 +49,13 @@ const steps = [
 </section>
 
 <style>
+  .downloads { margin-top:14px; }
+  .downloads h3 { margin-bottom:16px; }
+  .downloads > a { display:flex; justify-content:space-between; align-items:center; min-height:60px; border-top:1px solid var(--line-strong); text-decoration:none; font-weight:550; }
+  .downloads > a:hover { color:var(--accent); }
+  .downloads span { font: .85rem var(--font-mono); color:var(--accent); }
+  .downloads small { display:block; margin-top:16px; color:var(--fg-muted); }
+
   .install {
     background:
       radial-gradient(80% 60% at 50% 0%, rgb(91 91 240 / 0.16), transparent 70%),

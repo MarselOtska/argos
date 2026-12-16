@@ -1,9 +1,13 @@
+@import "@fontsource-variable/newsreader/standard.css";
+@import "@fontsource-variable/newsreader/standard-italic.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 /* Argos site. Night palette derived from the mark. */
 
 :root {
   color-scheme: dark light;
 
-  --ink: #0b0b1a;
+  --ink: #080c17;
   --indigo: #5b5bf0;
   --moon: #9db8ff;
 
@@ -13,11 +17,11 @@
   --gemini: #c39bff;
 
   /* dark theme (default feel) */
-  --bg: #0b0b1a;
-  --bg-deep: #06060f;
+  --bg: #080c17;
+  --bg-deep: #050812;
   --bg-raise: #12122a;
-  --fg: #eceeff;
-  --fg-muted: #aab3dc;
+  --fg: #f5f4ed;
+  --fg-muted: #b5bed1;
   --fg-faint: #7c84ad;
   --accent: var(--moon);
   --accent-strong: #b9ccff;
@@ -40,9 +44,9 @@
   --tok-com: #6f78a8;
   --tok-ty: #ffd38a;
 
-  --font-display: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
-  --font-body: 'Geist', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-display: 'Newsreader Variable', 'Didot', 'Bodoni 72', Georgia, serif;
+  --font-body: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
 
   /* editorial scale, 1.333 ratio, clamped */
   --step--1: clamp(0.82rem, 0.8rem + 0.1vw, 0.88rem);
@@ -54,7 +58,7 @@
   --step-5: clamp(3.2rem, 2rem + 6vw, 6rem);
 
   --gutter: clamp(16px, 4vw, 48px);
-  --max: 1240px;
+  --max: 1360px;
   --radius: 22px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -64,7 +68,7 @@
     --bg: #eef0fa;
     --bg-deep: #e2e5f5;
     --bg-raise: #ffffff;
-    --fg: #0b0b1a;
+    --fg: #080c17;
     --fg-muted: #3b4170;
     --fg-faint: #5d648f;
     --accent: #3a3ad4;
@@ -249,3 +253,12 @@ html[data-refract] .glass {
     scroll-behavior: auto !important;
   }
 }
+
+.section-head h2 { font-weight: 400; letter-spacing: -.05em; line-height: 1.01; max-width: 13ch; }
+.section-head h2 em { color: var(--accent); }
+.section-head > p { line-height: 1.6; letter-spacing: -.015em; }
+.section-head::before { display:block; font: 500 .71rem/1.5 var(--font-mono); color:var(--accent); letter-spacing:.13em; text-transform:uppercase; margin-bottom:22px; }
+#night .section-head::before { content:"01   /   Night shift"; }
+#report .section-head::before { content:"02   /   Morning report"; }
+#safety .section-head::before { content:"03   /   Safeguards"; }
+#install .section-head::before { content:"04   /   Get Argos"; }

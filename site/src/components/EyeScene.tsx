@@ -287,9 +287,8 @@ function Eye({ pointer }: { pointer: React.RefObject<Pointer> }) {
     }
   });
 
-  const portrait = viewport.aspect < 1;
-  const scale = Math.min(1.05, (viewport.width * (portrait ? 0.78 : 0.4)) / 5);
-  const y = portrait ? viewport.height * 0.2 : viewport.height * 0.16;
+  const scale = Math.min(viewport.width, viewport.height) * 0.62 / 5;
+  const y = 0;
 
   return (
     <group ref={root} position={[0, y, 0]} scale={scale}>

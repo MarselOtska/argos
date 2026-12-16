@@ -16,7 +16,7 @@ import Icon from './Icons.astro';
       <li><a href="#night">Night shift</a></li>
       <li><a href="#report">Morning report</a></li>
       <li><a href="#safety">Safety</a></li>
-      <li><a href="#install">Install</a></li>
+      <li><a href="#install">Download</a></li>
     </ul>
     <a class="gh" href="https://github.com/MarselOtska/argos" aria-label="Argos on GitHub">
       <Icon name="github" /><span>GitHub</span>
@@ -38,17 +38,18 @@ import Icon from './Icons.astro';
     gap: 18px;
     padding: 8px 8px 8px 18px;
     border-radius: 999px;
-    max-width: 980px;
+    max-width: 1160px;
   }
   .brand {
     display: inline-flex; align-items: center; gap: 10px;
     text-decoration: none;
     font-family: var(--font-display);
-    font-size: 1.35rem;
+    font-size: 1.65rem;
     font-weight: 600;
     letter-spacing: -0.01em;
     color: var(--fg);
   }
+  .brand span { padding-top: 5px; }
   .brand-mark { width: 30px; height: 30px; color: var(--accent); }
   .links {
     display: flex; gap: 4px; list-style: none; margin: 0 0 0 auto; padding: 0;

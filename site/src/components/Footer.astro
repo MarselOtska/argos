@@ -4,7 +4,7 @@
 <footer class="footer">
   <div class="wrap footer-inner">
     <p class="myth">
-      Argos Panoptes had a hundred eyes and never closed all of them at once. This one watches your agents so you can close yours.
+      <span>Developed by</span> <a href="https://github.com/MarselOtska">Marsel Otska</a>
     </p>
     <nav aria-label="Footer">
       <ul>
@@ -19,6 +19,8 @@
   .footer { padding-block: 40px 56px; background: var(--bg-deep); border-top: 1px solid var(--line); }
   .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: start; }
   .myth { font-family: var(--font-display); font-style: italic; font-size: var(--step-1); max-width: 44ch; color: var(--fg-muted); line-height: 1.4; }
+  .myth span { display:block; font:500 .72rem var(--font-mono); text-transform:uppercase; letter-spacing:.12em; margin-bottom:12px; }
+  .myth a { font:italic 400 clamp(2.5rem,5vw,5rem)/1 var(--font-display); letter-spacing:-.04em; color:var(--fg); }
   .footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: var(--step--1); }
   .footer a { color: var(--fg-muted); }
   .footer a:hover { color: var(--fg); }
